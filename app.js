@@ -468,11 +468,15 @@ function cells(kind, r) {
       ];
     case "members": {
       const m = membership(r, data.payments);
+      const terms = [...(r.previousTerms || []), r].sort((a, b) =>
+        b.start.localeCompare(a.start),
+      );
+      const term = terms.find((t) => t.start <= today()) || terms.at(-1);
       return [
         titleCell(r.fullName, r.phone),
         h(r.municipality),
-        `${date(r.start)}<span class="cell-sub">deri ${date(r.end)}</span>`,
-        `${money(m.paid)}<span class="cell-sub">Tarifa: ${money(r.fee)}</span>`,
+        `${date(term.start)}<span class="cell-sub">deri ${date(term.end)}</span>`,
+        `${money(m.paid)}<span class="cell-sub">Tarifa: ${money(term.fee)}</span>`,
         badge(statusOf(kind, r)),
       ];
     }

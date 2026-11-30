@@ -51,7 +51,7 @@ cd "/home/jonk/Desktop/Ongoing projects/Handikos Ferizaj"
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Hapni http://127.0.0.1:4173. Firebase SDK 12.6.0 ngarkohet nga CDN zyrtar i Google. Domain-et `localhost`, `127.0.0.1` dhe `jonkonjufca.github.io` duhet të jenë te Authentication → Settings → Authorized domains.
+Hapni http://localhost:4173. Firebase SDK 12.6.0 ngarkohet nga CDN zyrtar i Google. Domain-et `localhost` dhe `jonkonjufca.github.io` janë autorizuar te Authentication → Settings → Authorized domains. Për hyrjen lokale përdorni emrin `localhost`.
 
 ```sh
 npm test
